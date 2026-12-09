@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENA – Restaurant Service Management System</title>
+    <style>
+        :root {
+            --primary: #2C4A3E;
+            --accent: #C5A880;
+            --dark: #1E2B24;
+            --light: #F7F5F0;
+            --free: #E6F4EA;
+            --free-border: #2E7D32;
+            --occupied: #FDECEA;
+            --occupied-border: #C62828;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.5; }
+        header { background-color: var(--primary); color: white; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        header h1 { font-size: 1.6rem; color: var(--accent); }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
+
+        /* Stats Grid */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: white; padding: 1.25rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-left: 4px solid var(--primary); }
+        .stat-card span { font-size: 0.85rem; color: #666; display: block; }
+        .stat-card strong { font-size: 1.6rem; color: var(--primary); }
+
+        /* Main Layout */
+        .workspace { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+        @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+
+        .panel { background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 1.5rem; }
+        .panel h2 { font-size: 1.2rem; color: var(--primary); margin-bottom: 1rem; border-bottom: 1px solid #eee; padding-bottom: 0.5rem; }
+
+        /* Tables Grid */
+        .tables-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.9rem; }
+        .table-box { border: 2px solid; border-radius: 8px; padding: 0.9rem; cursor: pointer; transition: transform 0.15s ease; }
+        .table-box:hover { transform: translateY(-2px); }
+        .table-box.free { background-color: var(--free); border-color: var(--free-border); }
+        .table-box.occupied { background-color: var(--occupied); border-color: var(--occupied-border); }
+        .table-box.selected { outline: 3px solid var(--accent); }
+        .table-header { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 0.3rem; }
+        .table-meta { font-size: 0.8rem; color: #444; }
+        .badge { display: inline-block; margin-top: 0.4rem; padding: 0.15rem 0.5rem; border-radius: 12px; font-size: 0.72rem; font-weight: 600; }
+        .free .badge { background: var(--free-border); color: white; }
+        .occupied .badge { background: var(--occupied-border); color: white; }
+
+        /* Order & Controls */
+        select, input, button { width: 100%; padding: 0.65rem; margin-top: 0.5rem; margin-bottom: 1rem; border-radius: 6px; border: 1px solid #ccc; font-size: 0.95rem; }
+        button { background-color: var(--primary); color: white; border: none; font-weight: 600; cursor: pointer; }
+        button:hover { opacity: 0.92; }
+        button.secondary { background-color: #555; }
+        button.danger { background-color: var(--occupied-border); }
+
+        .order-list { list-style: none; margin: 0.75rem 0 1rem; max-height: 180px; overflow-y: auto; border: 1px solid #eee; border-radius: 6px; padding: 0.5rem; }
+        .order-list li { display: flex; justify-content: space-between; padding: 0.35rem 0; border-bottom: 1px solid #f2f2f2; font-size: 0.9rem; }
+
+        /* Staff List */
+        .staff-item { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid #f0f0f0; font-size: 0.92rem; }
+        .staff-role { font-size: 0.8rem; color: #666; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>SENA – Service Management System</h1>
+        <p style="font-size: 0.9rem; opacity: 0.9;">Zero-Waste & Seasonal Kitchen | Floor & Order Control</p>
+    </div>
+    <div id="clock" style="font-weight: 600; color: var(--accent);"></div>
+</header>
+
+<div class="container">
+    <!-- Statistics & Table Turnover -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span>Occupied / Total Tables</span>
+            <strong id="stat-occupancy">0 / 14</strong>
+        </div>
+        <div class="stat-card">
+            <span>Completed Seatings Today</span>
+            <strong id="stat-completed">18</strong>
+        </div>
+        <div class="stat-card">
+            <span>Avg. Table Turnover</span>
+            <strong id="stat-turnover">1.8x</strong>
+        </div>
+        <div class="stat-card">
+            <span>Active Floor Revenue</span>
+            <strong id="stat-revenue">₺0</strong>
+        </div>
+    </div>
+
+    <div class="workspace">
+        <!-- Left: Service Area & Staff -->
+        <div>
+            <div class="panel">
+                <h2>Service Area Tables (Click a Table to Manage)</h2>
+                <div class="tables-grid" id="tables-container"></div>
+            </div>
+
+            <div class="panel">
+                <h2>Service Area Staff (9 Total Team Members)</h2>
+                <div id="staff-container"></div>
+            </div>
+        </div>
+
+        <!-- Right: Selected Table & Order Taking -->
+        <div>
+            <div class="panel">
+                <h2 id="selected-table-title">Table T-01</h2>
+                <p id="selected-table-status" style="margin-bottom: 0.75rem; font-weight: 600;"></p>
+
+                <label for="server-select"><strong>Assigned Server:</strong></label>
+                <select id="server-select" onchange="assignServer()"></select>
+
+                <label for="menu-select"><strong>Add Menu Item to Order:</strong></label>
+                <select id="menu-select">
+                    <option value="Roasted Root & Peel Glaze Tartlet|180">Roasted Root & Peel Glaze Tartlet (₺180)</option>
+                    <option value="Charred Cabbage & Fermented Herb Broth|165">Charred Cabbage & Fermented Herb Broth (₺165)</option>
+                    <option value="Pan-Seared Sea Bass & Citrus Peel Gremolata|360">Pan-Seared Sea Bass & Citrus Peel Gremolata (₺360)</option>
+                    <option value="Wild Mushroom & Spent-Grain Risotto|310">Wild Mushroom & Spent-Grain Risotto (₺310)</option>
+                    <option value="Poached Orchard Pear & Core-Caramel|170">Poached Orchard Pear & Core-Caramel (₺170)</option>
+                    <option value="Spiced Citrus Peel & Herbal Infusion|95">Spiced Citrus Peel & Herbal Infusion (₺95)</option>
+                </select>
+                <button onclick="addOrderItem()">+ Add Dish to Table</button>
+
+                <strong>Current Table Orders:</strong>
+                <ul class="order-list" id="table-orders"></ul>
+                <p style="font-weight: bold; margin-bottom: 1rem;">Table Total: <span id="table-total">₺0</span></p>
+
+                <button onclick="toggleTableStatus()" id="toggle-btn">Seat Guests / Mark Occupied</button>
+                <button class="danger" onclick="clearAndTurnoverTable()">Close Bill & Record Turnover</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const servers = [
+        { name: "Deniz Kaya", role: "Lead Server (Indoor A)", zone: "Tables T-01 to T-05" },
+        { name: "Mert Arslan", role: "Service Staff (Indoor B)", zone: "Tables T-06 to T-10" },
+        { name: "Elif Demir", role: "Service & Terrace Staff", zone: "Tables T-11 to T-14" },
+        { name: "Sena Orun", role: "Head Chef / Floor Lead", zone: "Open Kitchen & Chef Counter" },
+        { name: "Barış Yılmaz", role: "Beverage & Pairing Lead", zone: "Infusions & Table Service" },
+        { name: "Zeynep Aksoy", role: "Host & Guest Relations", zone: "Entrance & Reservations" }
+    ];
+
+    let tables = Array.from({ length: 14 }, (_, i) => ({
+        id: i + 1,
+        code: `T-${String(i + 1).padStart(2, '0')}`,
+        seats: i < 10 ? (i % 2 === 0 ? 2 : 4) : 4,
+        zone: i < 10 ? "Indoor" : "Garden/Counter",
+        occupied: i < 4,
+        server: servers[i % 3].name,
+        orders: i < 4 ? [{ name: "Pan-Seared Sea Bass & Citrus Peel Gremolata", price: 360 }] : []
+    }));
+
+    let selectedTableId = 1;
+    let completedSeatings = 18;
+
+    function init() {
+        const serverSelect = document.getElementById("server-select");
+        servers.slice(0, 3).forEach(s => {
+            const opt = document.createElement("option");
+            opt.value = s.name;
+            opt.textContent = `${s.name} (${s.zone})`;
+            serverSelect.appendChild(opt);
+        });
+
+        renderStaff();
+        renderAll();
+        updateClock();
+        setInterval(updateClock, 1000);
+    }
+
+    function updateClock() {
+        document.getElementById("clock").textContent = new Date().toLocaleTimeString();
+    }
+
+    function renderStaff() {
+        const container = document.getElementById("staff-container");
+        container.innerHTML = servers.map(s => `
+            <div class="staff-item">
+                <div>
+                    <strong>${s.name}</strong>
+                    <div class="staff-role">${s.role}</div>
+                </div>
+                <span style="font-size: 0.85rem; color: var(--primary); font-weight: 600;">${s.zone}</span>
+            </div>
+        `).join("");
+    }
+
+    function renderAll() {
+        const grid = document.getElementById("tables-container");
+        grid.innerHTML = "";
+
+        let occupiedCount = 0;
+        let activeRevenue = 0;
+
+        tables.forEach(t => {
+            if (t.occupied) occupiedCount++;
+            const tableSum = t.orders.reduce((acc, item) => acc + item.price, 0);
+            activeRevenue += tableSum;
+
+            const div = document.createElement("div");
+            div.className = `table-box ${t.occupied ? "occupied" : "free"} ${t.id === selectedTableId ? "selected" : ""}`;
+            div.onclick = () => { selectedTableId = t.id; renderAll(); };
+            div.innerHTML = `
+                <div class="table-header"><span>${t.code}</span><span>${t.seats}p</span></div>
+                <div class="table-meta">${t.zone}</div>
+                <div class="table-meta">Server: ${t.server.split(" ")[0]}</div>
+                <div class="table-meta">Bill: ₺${tableSum}</div>
+                <span class="badge">${t.occupied ? "Occupied" : "Available"}</span>
+            `;
+            grid.appendChild(div);
+        });
+
+        const turnoverRate = ((completedSeatings + occupiedCount) / tables.length).toFixed(1);
+        document.getElementById("stat-occupancy").textContent = `${occupiedCount} / ${tables.length}`;
+        document.getElementById("stat-completed").textContent = completedSeatings;
+        document.getElementById("stat-turnover").textContent = `${turnoverRate}x`;
+        document.getElementById("stat-revenue").textContent = `₺${activeRevenue}`;
+
+        renderSelectedTable();
+    }
+
+    function renderSelectedTable() {
+        const t = tables.find(item => item.id === selectedTableId);
+        document.getElementById("selected-table-title").textContent = `${t.code} (${t.seats} Seats • ${t.zone})`;
+        document.getElementById("selected-table-status").textContent =
+            `Status: ${t.occupied ? "Occupied (In Service)" : "Available (Free)"}`;
+        document.getElementById("server-select").value = t.server;
+        document.getElementById("toggle-btn").textContent =
+            t.occupied ? "Mark Table Available" : "Seat Guests / Mark Occupied";
+
+        const list = document.getElementById("table-orders");
+        list.innerHTML = t.orders.length
+            ? t.orders.map(o => `<li><span>${o.name}</span><strong>₺${o.price}</strong></li>`).join("")
+            : `<li style="color:#888;">No active orders yet.</li>`;
+
+        const total = t.orders.reduce((sum, item) => sum + item.price, 0);
+        document.getElementById("table-total").textContent = `₺${total}`;
+    }
+
+    function assignServer() {
+        const t = tables.find(item => item.id === selectedTableId);
+        t.server = document.getElementById("server-select").value;
+        renderAll();
+    }
+
+    function addOrderItem() {
+        const t = tables.find(item => item.id === selectedTableId);
+        const [name, priceStr] = document.getElementById("menu-select").value.split("|");
+        t.occupied = true;
+        t.orders.push({ name, price: Number(priceStr) });
+        renderAll();
+    }
+
+    function toggleTableStatus() {
+        const t = tables.find(item => item.id === selectedTableId);
+        t.occupied = !t.occupied;
+        renderAll();
+    }
+
+    function clearAndTurnoverTable() {
+        const t = tables.find(item => item.id === selectedTableId);
+        if (t.occupied || t.orders.length > 0) {
+            completedSeatings += 1;
+        }
+        t.occupied = false;
+        t.orders = [];
+        renderAll();
+    }
+
+    init();
+</script>
+</body>
+</html>
