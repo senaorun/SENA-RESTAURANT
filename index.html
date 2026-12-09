@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENA – Zero-Waste & Seasonal Kitchen</title>
+    <style>
+        :root {
+            --primary: #2C4A3E;
+            --accent: #C5A880;
+            --dark: #1E2B24;
+            --light: #FBF9F5;
+            --card-bg: #FFFFFF;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+        header { background-color: var(--primary); color: white; padding: 2rem 1rem; text-align: center; }
+        nav { display: flex; justify-content: center; gap: 2rem; margin-top: 1rem; }
+        nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+        .hero { text-align: center; padding: 4rem 1rem; background: linear-gradient(rgba(30,43,36,0.85), rgba(30,43,36,0.85)), url('https://picsum.photos/1200/600') center/cover; color: white; }
+        .hero h1 { font-size: 3rem; color: var(--accent); margin-bottom: 1rem; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; }
+        section { margin-bottom: 4rem; }
+        h2 { font-size: 2rem; color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 0.5rem; margin-bottom: 2rem; text-align: center; }
+        
+        /* Logo & Story Section */
+        .story-box { display: flex; align-items: center; gap: 2.5rem; background: var(--card-bg); padding: 2.5rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .logo-placeholder { flex: 1; text-align: center; padding: 1rem; background: var(--light); border-radius: 8px; border: 1px dashed var(--accent); }
+        .logo-placeholder h3 { font-size: 2.5rem; color: var(--primary); font-family: Georgia, serif; letter-spacing: 2px; }
+        .story-text { flex: 2; }
+        
+        /* Capacity & Specs Section */
+        .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+        .spec-card { background: var(--card-bg); padding: 1.5rem; border-radius: 8px; text-align: center; border-top: 4px solid var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.04); }
+        .spec-card h3 { color: var(--accent); font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .spec-card p { font-size: 1.5rem; font-weight: bold; color: var(--dark); }
+        .spec-card span { font-size: 0.9rem; color: #666; display: block; margin-top: 0.2rem; }
+
+        /* Menu Section */
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .menu-item { background: var(--card-bg); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .menu-img { height: 200px; background-color: #ddd; background-size: cover; background-position: center; }
+        .menu-info { padding: 1.5rem; }
+        .menu-title { display: flex; justify-content: space-between; font-weight: bold; font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--primary); }
+        .menu-desc { font-size: 0.95rem; color: #555; }
+
+        /* Gallery Section */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .gallery-card { background: var(--card-bg); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .gallery-img { height: 240px; background-color: #ddd; background-size: cover; background-position: center; }
+        .gallery-caption { padding: 1rem; text-align: center; font-weight: 600; color: var(--primary); }
+
+        /* Video Section */
+        .video-wrapper { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; }
+        .video-container iframe, .video-container video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; background: #000; }
+
+        footer { background-color: var(--dark); color: white; text-align: center; padding: 2rem; margin-top: 4rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SENA</h1>
+        <p>ZERO-WASTE & SEASONAL KITCHEN</p>
+        <nav>
+            <a href="#about">Our Story</a>
+            <a href="#capacity">Capacity & Info</a>
+            <a href="#menu">Menu</a>
+            <a href="#gallery">Ambiance</a>
+            <a href="#promo">Promotional Video</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>SENA</h1>
+        <p>An Innovative Zero-Waste Culinary Experience | Antalya, Turkey</p>
+    </div>
+
+    <div class="container">
+        
+        <!-- 2a. Logo and Story Section -->
+        <section id="about">
+            <h2>Our Concept & Logo Story</h2>
+            <div class="story-box">
+                <div class="logo-placeholder">
+                    <h3>SENA</h3>
+                    <p style="font-size: 0.8rem; letter-spacing: 1px; color: var(--primary); margin-top: 5px;">ZERO-WASTE & SEASONAL</p>
+                </div>
+                <div class="story-text">
+                    <p style="margin-bottom: 1rem; font-size: 1.1rem; font-weight: 500;">
+                        SENA is an innovative zero-waste and seasonal dining concept rooted in modern gastronomy. 
+                        Every ingredient is sourced from local producers and utilized from root to stem—transforming fruit peels, 
+                        herb stems, and surplus produce into house-made ferments, reductions, and signature sauces.
+                    </p>
+                    <p style="color: #555;">
+                        <strong>The Story Behind the Logo:</strong> The SENA logo combines minimalist typography with a continuous single-line leaf and plate emblem. 
+                        The unbroken line represents our circular, zero-waste kitchen philosophy—where nature, culinary craft, and sustainability flow together without interruption. 
+                        Named after its founder, the brand reflects personal care, hospitality, and respect for every ingredient.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2c. Restaurant Capacity & Specs -->
+        <section id="capacity">
+            <h2>Restaurant Capacity & Operational Details</h2>
+            <div class="specs-grid">
+                <div class="spec-card">
+                    <h3>Total Area</h3>
+                    <p>220 m²</p>
+                    <span>180 m² Indoor + 40 m² Garden</span>
+                </div>
+                <div class="spec-card">
+                    <h3>Dining Tables</h3>
+                    <p>14 Tables</p>
+                    <span>Capacity: 46 Seated Guests</span>
+                </div>
+                <div class="spec-card">
+                    <h3>Team Size</h3>
+                    <p>9 Employees</p>
+                    <span>Head Chef, Cooks, Service, Host</span>
+                </div>
+                <div class="spec-card">
+                    <h3>Daily Turnover</h3>
+                    <p>~75–90 Guests</p>
+                    <span>Average 1.8x Table Turnover</span>
+                </div>
+                <div class="spec-card">
+                    <h3>Chef / Owner</h3>
+                    <p>Sena Orun</p>
+                    <span>Head Chef & Founder</span>
+                </div>
+                <div class="spec-card">
+                    <h3>Location</h3>
+                    <p>Antalya, TR</p>
+                    <span>Konyaaltı Coastal District</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2b. Menu Section with Realistic Images -->
+        <section id="menu">
+            <h2>Our Seasonal Menu</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=600');"></div>
+                    <div class="menu-info">
+                        <div class="menu-title"><span>Roasted Root & Peel Glaze Tartlet</span><span>₺180</span></div>
+                        <p class="menu-desc">Crispy tartlet filled with roasted heirloom carrots, glazed with reduction made from carrot peelings, herb oil, and toasted seeds.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600');"></div>
+                    <div class="menu-info">
+                        <div class="menu-title"><span>Charred Cabbage & Fermented Herb Broth</span><span>₺165</span></div>
+                        <p class="menu-desc">Flame-seared sweetheart cabbage served with a warm clear broth brewed from trimmed herb stems and green chili.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600');"></div>
+                    <div class="menu-info">
+                        <div class="menu-title"><span>Pan-Seared Sea Bass & Citrus Peel Gremolata</span><span>₺360</span></div>
+                        <p class="menu-desc">Coastal line-caught sea bass over smoky chickpea purée, finished with gremolata made from preserved citrus rinds and wild fennel.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600');"></div>
+                    <div class="menu-info">
+                        <div class="menu-title"><span>Wild Mushroom & Spent-Grain Risotto</span><span>₺310</span></div>
+                        <p class="menu-desc">Creamy arborio risotto enriched with roasted mushrooms, crispy stems, and savory umami stock from spent brewing grains.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600');"></div>
+                    <div class="menu-info">
+                        <div class="menu-title"><span>Poached Orchard Pear & Core-Caramel</span><span>₺170</span></div>
+                        <p class="menu-desc">Flaky pastry layered with spiced poached pear and silky caramel reduced from pear cores and skins.</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600');"></div>
+                    <div class="menu-info">
+                        <div class="menu-title"><span>Spiced Citrus Peel & Herbal Infusion</span><span>₺95</span></div>
+                        <p class="menu-desc">Refreshing house infusion steeped with dried citrus rinds, garden mint stems, and raw wildflower honey.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2d. Interior & Exterior Gallery -->
+        <section id="gallery">
+            <h2>Restaurant Ambiance</h2>
+            <div class="gallery-grid">
+                <div class="gallery-card">
+                    <div class="gallery-img" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600');"></div>
+                    <div class="gallery-caption">SENA Exterior - Dining Terrace & Frontage</div>
+                </div>
+                <div class="gallery-card">
+                    <div class="gallery-img" style="background-image: url('https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600');"></div>
+                    <div class="gallery-caption">SENA Interior - Open Tasting Kitchen & Dining Area</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2e. Promotional Video -->
+        <section id="promo">
+            <h2>Promotional Video (Max 2 Mins)</h2>
+            <div class="video-wrapper">
+                <div class="video-container">
+                    <video controls poster="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <p style="text-align: center; margin-top: 1rem; color: #666; font-size: 0.9rem;">
+                    SENA Restaurant - 2-Minute Concept & Culinary Tour Video
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 SENA Restaurant. Created for GMS 1007 Basic Office Programs Final Project.</p>
+        <p>Founder & Head Chef: Sena Orun | Contact: hello@senakitchen.com | +90 (242) 555 01 94</p>
+    </footer>
+
+</body>
+</html>
